@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 280 60% 92%;
+    --foreground: 280 35% 96%;
+
+    --card: 300 50% 95%;
+    --card-foreground: 280 40% 20%;
+
+    --popover: 300 50% 95%;
+    --popover-foreground: 280 40% 20%;
+
+    --primary: 330 80% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 70% 90%;
+    --secondary-foreground: 220 40% 25%;
+
+    --muted: 270 40% 88%;
+    --muted-foreground: 280 20% 40%;
+
+    --accent: 45 90% 65%;
+    --accent-foreground: 40 50% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 300 30% 82%;
+    --input: 300 30% 82%;
+    --ring: 330 80% 60%;
+
+    --radius: 0.75rem;
+
+    --glow: 330 80% 60%;
+    --glow-soft: 280 60% 65%;
+    --glow-secondary: 200 80% 60%;
+    --glow-tertiary: 45 90% 65%;
+    --warm-text: 280 30% 90%;
+    --warm-text-bright: 300 45% 98%;
+    --warm-text-dim: 280 20% 82%;
+
+    --sidebar-background: 280 60% 92%;
+    --sidebar-foreground: 280 40% 20%;
+    --sidebar-primary: 330 80% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 270 40% 88%;
+    --sidebar-accent-foreground: 280 40% 20%;
+    --sidebar-border: 300 30% 82%;
+    --sidebar-ring: 330 80% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-foreground font-body antialiased;
+    background-color: hsl(var(--background));
+    background-image:
+      linear-gradient(
+        to bottom,
+        hsl(280 40% 10% / 0.62),
+        hsl(280 35% 12% / 0.56)
+      ),
+      url("/ChatGPT Image May 3, 2026, 08_55_17 PM.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .text-warm {
+    color: hsl(var(--warm-text));
+  }
+
+  .text-warm-bright {
+    color: hsl(var(--warm-text-bright));
+  }
+
+  .text-warm-dim {
+    color: hsl(var(--warm-text-dim));
+  }
+
+  .glow-text {
+    text-shadow: 0 0 40px hsl(var(--glow) / 0.4), 0 0 80px hsl(var(--glow-soft) / 0.2), 0 0 120px hsl(var(--glow-secondary) / 0.1);
+  }
+
+  .glow-box {
+    box-shadow: 0 0 30px hsl(var(--glow) / 0.2), 0 0 60px hsl(var(--glow-soft) / 0.1);
+  }
+
+  .gradient-warm {
+    background: linear-gradient(135deg, hsl(var(--glow) / 0.1), hsl(var(--glow-soft) / 0.05), transparent 60%);
+  }
+
+  .gradient-colorful {
+    background: linear-gradient(135deg, hsl(var(--glow) / 0.08), hsl(var(--glow-secondary) / 0.06), hsl(var(--glow-tertiary) / 0.04), transparent 70%);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes softPulse {
+  0%, 100% { box-shadow: 0 0 20px hsl(330 80% 60% / 0.25); }
+  50% { box-shadow: 0 0 40px hsl(330 80% 60% / 0.45); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-soft-pulse {
+  animation: softPulse 3s ease-in-out infinite;
+}
+
+/* Particle dots */
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: hsl(330 80% 60% / 0.4);
+  animation: float 8s ease-in-out infinite;
+}
